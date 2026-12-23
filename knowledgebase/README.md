@@ -36,7 +36,7 @@ Pages are addressed by anchors:
 |---|---|
 | Home | `index.md` |
 | About Theia | `about/index.md`, `about/harmoneyes-and-theia.md`, `about/not-measured-by-theia.md` |
-| Measured outputs | `outputs/index.md`, `outputs/cognitive-load.md`, `outputs/fatigue.md`, `outputs/attention.md`, `outputs/mental-readiness.md`, `outputs/eye-strain.md`, `outputs/posture.md`, `outputs/screen-presence.md`, `outputs/transitions.md` |
+| Measured outputs | `outputs/index.md`, `outputs/cognitive-load.md`, `outputs/fatigue.md`, `outputs/attention.md`, `outputs/mental-readiness.md`, `outputs/eye-strain.md`, `outputs/transitions.md` |
 | Setup | `setup/index.md`, `setup/installing-the-sdk.md`, `setup/activating-the-sdk.md`, `setup/first-session.md`, `setup/connecting-an-ai-agent.md`, `setup/session-reports.md`, `setup/rules-and-interventions.md` |
 | Advanced integration | `advanced-integration/index.md`, `advanced-integration/use-cases.md`, `advanced-integration/features.md`, `advanced-integration/integration-example.md` |
 | API reference | `api-reference/index.md`, one page per group of public RPC methods (session lifecycle, data input, prediction results, ...), `api-reference/events.md`, `api-reference/types.md`, `api-reference/rpc-differences.md` |
