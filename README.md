@@ -55,7 +55,7 @@ The HarmonEyes dashboard offers the same prompt under Integrations ▸ Developer
    ```bash
    claude mcp add --scope user theia -- "$HOME/.venvs/theia_native_mcp/bin/theia-native-mcp"
    ```
-   Add `-e THEIA_RPC_TOKEN=<token>` or `-e THEIA_MCP_SETTINGS=<path>` before `--` to pass a token or a settings file.
+   Add `--settings <path>` at the end to pass a settings file, which can hold a token.
 4. **Connect:** ask the agent to connect. With no endpoint given, the server looks for an SDK on this machine on ports 17420, 19420, 21420, 23420 and 25420.
 
 Details: [docs/configuration.md](docs/configuration.md).
@@ -79,10 +79,10 @@ How each works: [docs/how-the-mcp-server-works.md](docs/how-the-mcp-server-works
 
 ## Access and security
 
-- **What a token reaches is set by the SDK host.** By default a token reaches only the connection and status methods. User state (outputs, transitions, the methods that return them) and session reports must be granted per token in the SDK's RPC config, because they describe a person's eye movement and physiological state.
-- **The default token `theia_mcp_default_token` is public.** Any local process that knows it can control an SDK that accepts it. Use it for development only.
-- **Each SDK has its own RPC certificate.** On its first start the SDK generates a certificate and private key for its OS user in `~/.theia/rpc_tls` (`$THEIA_RPC_TLS_DIR` if set); no build carries a private key. The server reads the certificate from that folder, or from the path configured for the endpoint, and connects only to a server that proves it holds the matching private key, so a token is never sent to another program on the port.
-- **HTTP mode requires a secret.** `--http` serves the MCP at `/mcp` and needs `THEIA_MCP_HTTP_SECRET`; clients send it as a bearer token.
+- **What a token reaches is set by the SDK host.** By default a token reaches only the connection and status methods, the readiness settings and `get_rules`. User state (outputs, transitions, the methods that return them) and session reports must be granted per token in the SDK's RPC config, because they describe a person's eye movement and physiological state.
+- **Each SDK has its own default token.** The SDK generates it on its first start and keeps it beside its certificate, readable by its OS user only. The server reads it from there. It has the default access only.
+- **Each SDK has its own RPC certificate.** On its first start the SDK generates a certificate and private key for its OS user in `~/.theia/rpc_tls` (`$THEIA_RPC_TLS_DIR` if set); no build carries a private key. The server reads the certificate from `~/.theia/rpc_tls`, or from the path configured for the endpoint, and connects only to a server that proves it holds the matching private key, so a token is never sent to another program on the port.
+- **HTTP mode requires a secret.** `--http` serves the MCP at `/mcp` and needs `--http-secret <secret>`; clients send it as a bearer token.
 
 ## Documentation
 
